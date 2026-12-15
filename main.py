@@ -8,6 +8,10 @@ ENTRY = (
 )
 
 
+# Reviser pass: keep the fridge's confession to a single breath before it ships.
+assert 1 <= len(ENTRY) <= 160 and "\n" not in ENTRY, "entry must stay one short line"
+
+
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
